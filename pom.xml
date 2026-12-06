@@ -13,6 +13,8 @@
     <properties>
         <maven.compiler.release>17</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!-- NetBeans "Run Project" and "mvn exec:java" start the app here -->
+        <exec.mainClass>com.medilink.ui.MediLinkApp</exec.mainClass>
     </properties>
 
     <dependencies>
@@ -42,7 +44,7 @@
                 <artifactId>exec-maven-plugin</artifactId>
                 <version>3.1.0</version>
                 <configuration>
-                    <mainClass>com.medilink.DatabaseSmokeTest</mainClass>
+                    <mainClass>${exec.mainClass}</mainClass>
                 </configuration>
             </plugin>
         </plugins>
