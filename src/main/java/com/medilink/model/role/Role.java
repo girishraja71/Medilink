@@ -2,14 +2,14 @@ package com.medilink.model.role;
 
 import com.medilink.model.enums.RequestType;
 import com.medilink.model.enums.RoleType;
+import com.medilink.ui.UserSession;
 
+import javax.swing.JPanel;
 import java.util.Set;
 
 /**
- * Base class for every role. Subclasses describe what the role is allowed
- * to handle. In the UI phase each role will also override
- * createWorkArea(...) so the login screen can open the right panel
- * without any if/else chain (polymorphism).
+ * Base class for every role. Each subclass builds its own work area, so the
+ * main window opens the right screen without any if/else chain (polymorphism).
  */
 public abstract class Role {
 
@@ -19,6 +19,9 @@ public abstract class Role {
 
     /** Request types that show up in this role's inbox. */
     public abstract Set<RequestType> getHandledRequestTypes();
+
+    /** The screen this role sees after logging in. */
+    public abstract JPanel createWorkArea(UserSession session);
 
     public boolean isAdmin() { return getRoleType().isAdmin(); }
 
