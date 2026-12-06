@@ -33,17 +33,16 @@ Java 17 · Swing (FlatLaf) · MySQL 8 in Docker · JDBC (mysql-connector-j) · M
    ```bash
    docker compose up -d
    ```
-3. Verify the database layer:
-   ```bash
-   mvn compile exec:java
-   ```
-   You should see the seed data and a CREATE / READ / UPDATE / DELETE cycle.
-4. Connect **MySQL Workbench**: host `localhost`, port `3306`, user `medilink`, password `medilink123`.
+3. Run the app: open the project in NetBeans and click **Run Project** (or run `mvn compile exec:java`).
+4. Optional database check: right-click `DatabaseSmokeTest.java` and choose **Run File**.
+   It prints the seed data and performs a CREATE / READ / UPDATE / DELETE cycle.
+5. Connect **MySQL Workbench**: host `localhost`, port `3307`, user `medilink`, password `medilink123`.
 
 Reset the database to the original seed data: `docker compose down -v && docker compose up -d`
 
-> Port 3306 already in use (local MySQL installed)? Change `"3306:3306"` to `"3307:3306"` in
-> `docker-compose.yml` and the port in `src/main/resources/db.properties`.
+> MySQL runs on port **3307** so it doesn't clash with a locally installed MySQL on 3306.
+> To use another port, change the first number in `docker-compose.yml` (`"3307:3306"`)
+> and the port in `src/main/resources/db.properties`.
 
 ## Demo accounts (password for all: `Pass@123`)
 | Username | Role |
@@ -67,16 +66,20 @@ src/main/java/com/medilink/
   model/role/              Role (abstract) + 5 roles + factory
   model/workrequest/       WorkRequest (abstract) + 4 request types + factory
   util/                    PasswordUtil, Validator, ValidationException
+  ui/                      MediLinkApp (main), LoginFrame, MainFrame, Theme, UIUtil, UserSession
+  ui/components/           SidebarWorkArea, CrudTablePanel, FormDialog, StatCard
+  ui/sysadmin/             System Admin work area: overview, networks, enterprises, admins
 ```
 
 ## OOP concepts used
 - **Abstraction** – `Enterprise`, `Organization`, `Role`, `WorkRequest`, `BaseDAO`, `StockDAO`
 - **Interfaces** – `GenericDAO<T>`, `Identifiable`, `TransactionWork<R>`
 - **Inheritance** – every concrete enterprise, organization, role, request and DAO
-- **Polymorphism** – each `WorkRequest` subclass defines its own legal status transitions;
-  each `Role` defines which requests reach its inbox
+- **Polymorphism** – each `Role` builds its own screen via `createWorkArea()`; each
+  `WorkRequest` subclass defines its own legal status transitions
 - **Encapsulation** – private fields with validating setters
-- **Design patterns** – Singleton (`DBConnection`), DAO, Factory, Template Method (`BaseDAO`)
+- **Design patterns** – Singleton (`DBConnection`), DAO, Factory, Template Method
+  (`BaseDAO`, `CrudTablePanel`)
 
 ## Screenshots
 - `screenshots/app/` – every application screen
