@@ -94,6 +94,14 @@ public class WorkRequestDAO extends BaseDAO<WorkRequest> {
                 baseSelect() + " WHERE t.sender_id = ? ORDER BY t.created_at DESC, t.id DESC", userId);
     }
 
+    /** Every request sent from, or addressed to, any department of an enterprise. */
+    public List<WorkRequest> findInvolvingEnterprise(int enterpriseId) {
+        return queryList("load the order tracker",
+                baseSelect() + " LEFT JOIN organization so ON s.organization_id = so.id"
+              + " WHERE o.enterprise_id = ? OR so.enterprise_id = ?"
+              + " ORDER BY t.created_at DESC, t.id DESC", enterpriseId, enterpriseId);
+    }
+
     public List<WorkRequest> findByParent(int parentId) {
         return queryList("load follow-up requests",
                 baseSelect() + " WHERE t.parent_request_id = ? ORDER BY t.id", parentId);
