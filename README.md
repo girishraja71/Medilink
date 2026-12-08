@@ -69,14 +69,27 @@ src/main/java/com/medilink/
   ui/                      MediLinkApp (main), LoginFrame, MainFrame, Theme, UIUtil, UserSession
   ui/components/           SidebarWorkArea, CrudTablePanel, FormDialog, StatCard
   ui/sysadmin/             System Admin work area: overview, networks, enterprises, admins
+  ui/pharmacy/             Pharmacist and Pharmacy Admin work areas, pharmacy stock
+  ui/supplier/             Supplier Admin and Warehouse work areas, catalog, warehouse stock
+  ui/workflow/             Request inboxes, order tracker, order history timeline
+  service/                 WorkflowService: the 4-step restock workflow, with transactions
 ```
+
+## Demo walkthrough (one order end to end)
+1. **pharmacist** – Stock: select a low (amber) item, click **Request restock**.
+2. **pharmadmin** – Approvals: select it, click **Approve and order** (goes to the supplier).
+3. **supadmin** – Incoming orders: click **Accept and send to warehouse**.
+4. **warehouse** – Fulfillment queue: **Start packing**, then **Mark shipped** (warehouse stock drops).
+5. **pharmacist** – Deliveries: **Confirm receipt** (pharmacy stock rises). Any user can open
+   **View history** to see the full timeline.
 
 ## OOP concepts used
 - **Abstraction** – `Enterprise`, `Organization`, `Role`, `WorkRequest`, `BaseDAO`, `StockDAO`
 - **Interfaces** – `GenericDAO<T>`, `Identifiable`, `TransactionWork<R>`
 - **Inheritance** – every concrete enterprise, organization, role, request and DAO
 - **Polymorphism** – each `Role` builds its own screen via `createWorkArea()`; each
-  `WorkRequest` subclass defines its own legal status transitions
+  `WorkRequest` subclass defines its own legal status transitions; `StockPanel` is shared by
+  the pharmacy and the warehouse, each adding its own actions
 - **Encapsulation** – private fields with validating setters
 - **Design patterns** – Singleton (`DBConnection`), DAO, Factory, Template Method
   (`BaseDAO`, `CrudTablePanel`)
