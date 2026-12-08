@@ -3,7 +3,7 @@ package com.medilink.model.role;
 import com.medilink.model.enums.RequestType;
 import com.medilink.model.enums.RoleType;
 import com.medilink.ui.UserSession;
-import com.medilink.ui.components.PlaceholderWorkArea;
+import com.medilink.ui.supplier.WarehouseWorkArea;
 
 import javax.swing.JPanel;
 import java.util.Set;
@@ -20,5 +20,5 @@ public class WarehouseStaffRole extends Role {
     public Set<RequestType> getHandledRequestTypes() { return Set.of(RequestType.FULFILLMENT); }
 
     @Override
-    public JPanel createWorkArea(UserSession session) { return new PlaceholderWorkArea(session); }
+    public JPanel createWorkArea(UserSession session) { return new WarehouseWorkArea(session); }
 }
