@@ -19,6 +19,7 @@ public class FormDialog extends JDialog {
 
     private final JPanel form = new JPanel(new GridBagLayout());
     private final JLabel errorLabel = new JLabel(" ");
+    private final JButton save = Theme.primaryButton("Save");
     private UIUtil.Action onSave;
     private boolean saved;
     private int row;
@@ -44,7 +45,6 @@ public class FormDialog extends JDialog {
         errorLabel.setFont(Theme.font(Font.PLAIN, 12.5f));
 
         JButton cancel = Theme.secondaryButton("Cancel");
-        JButton save = Theme.primaryButton("Save");
         cancel.addActionListener(e -> dispose());
         save.addActionListener(e -> attemptSave());
 
@@ -87,6 +87,9 @@ public class FormDialog extends JDialog {
         row++;
         return component;
     }
+
+    /** Renames the Save button, e.g. "Approve" or "Ship". */
+    public void setSaveLabel(String label) { save.setText(label); }
 
     /** A small grey hint under the fields. */
     public void addNote(String text) {
