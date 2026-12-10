@@ -97,10 +97,19 @@ src/main/java/com/medilink/
 ## Diagrams
 
 ### Class diagram
-![Class diagram](docs/class-diagram_1.png)
+Shows the model layer (Network → Enterprise → Organization → UserAccount → Role, the four
+`WorkRequest` types, `Medicine`, `StockItem`), the `WorkflowService`, and the DAO / database
+layer, with inheritance, interface realization, composition, aggregation, associations
+(names, role names and multiplicities) and the Singleton and Factory classes.
+
+![Class diagram](docs/docs/Medilink%20class%20diagram%20new%202.png)
 
 ### Use case diagram
-![Use case diagram](docs/usecase-diagram_1.png)
+Shows the five actors (all generalize `User`, who can log in), the use cases of each
+enterprise, the `<<include>>` and `<<extend>>` relationships, and the four work requests
+(WR1 to WR4), two of which cross from one enterprise to the other.
+
+![Use case diagram](docs/docs/medilink%20use%20case%20diagram%20new%202.png)
 
 ## Screenshots
 
